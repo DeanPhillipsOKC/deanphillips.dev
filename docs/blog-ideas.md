@@ -15,6 +15,9 @@ has results).
   2026-11-15 nothing has merged in the public code repo since Nov 10 (the open issues are
   all needs-review or waiting on the owner), so there's no week of merges to point to yet.
   Still true on 2026-11-22: no commits to repbunny-code since Nov 10 (`4dd5901`).
+  On 2026-11-22 the new path finally ran. repbunny-code PRs #14 and #16 (tier 1 and 2) and #17
+  (tier 3, owner-approved) all merged through the builder bot's auto-merge with no hand merge. That's
+  one day and three merges, not a week, so keep waiting. Still nothing since (checked 2026-11-29).
 - **Claude writes a neural network's weights by hand** (experiment, not started; from TLDR AI,
   2026-11-18): two articles show frontier models reading and writing network weights directly, with no
   training. Fable 5.2 hand-built an image classifier the way 1990s researchers did, and GPT-6 Astra
@@ -111,8 +114,9 @@ inference post). Owner's ideas, 2026-11-24. Suggested order:
   `ai-governance-bill` material, then per-PR e2e and the lanes choosing where e2e runs). Wait about
   a week before publishing so it can say the first public releases and lane PRs held up. As of 2026-11-15, v1.0.37 and
   v1.0.38 shipped from the public repo and its PRs #6 to #13 merged by Nov 10.
-  Nothing has merged there since (still true on 2026-11-22), so the "held up" line has
-  only those two releases to point to. On
+  Nothing merged there again until Nov 22, when PRs #14, #16, and #17 went through auto-merge
+  (checked 2026-11-29). A third public release followed, tagged `store/v1.10.0` on Nov 25 (at `8687e63`),
+  so the "held up" line now has three releases to point to (store v1.9.1 and v1.9.2 on Nov 9, v1.10.0). On
   publish: an OG image, the homepage's "How I build" testing line and the "RepBunny is the one you
   can try yourself" note (the code is public now). The resume already covers e2e on every pull
   request and the public code (updated 2026-11-10). `ai-governance-bill` stays an unlisted draft.
