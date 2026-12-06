@@ -1,6 +1,6 @@
 {
-  "lastRun": "2026-11-29T14:15:00Z",
-  "lastRepCommit": "8687e63751a1eb3a8bb72651da13761c19f8407b",
+  "lastRun": "2026-12-06T14:20:00Z",
+  "lastRepCommit": "8797b72be742ef2f0a03c119de02ebabb15b294c",
   "suggestedShares": [
     "ai-delivery-team-asking",
     "ai-delivery-team-gate",
@@ -9,7 +9,8 @@
     "ai-delivery-team-backup",
     "gesso-cut",
     "gesso-backward",
-    "ai-plainly-agents"
+    "ai-plainly-agents",
+    "ai-plainly-tools"
   ],
   "lastBacklogRepCommit": "47d709cfea5fdaf7633ff3fc5fe9faa92e0fed85"
 }

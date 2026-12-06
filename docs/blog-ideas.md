@@ -18,6 +18,9 @@ has results).
   On 2026-11-22 the new path finally ran. repbunny-code PRs #14 and #16 (tier 1 and 2) and #17
   (tier 3, owner-approved) all merged through the builder bot's auto-merge with no hand merge. That's
   one day and three merges, not a week, so keep waiting. Still nothing since (checked 2026-11-29).
+  Checked 2026-12-06: the only merges since were six Dependabot PRs (#20 to #25, Dec 1 to 4). The
+  builder bot merged #21, the owner's account merged #20, #24, and #25, and #22 and #23 closed
+  unmerged. That's not a clean week on the new path, so keep waiting.
 - **Claude writes a neural network's weights by hand** (experiment, not started; from TLDR AI,
   2026-11-18): two articles show frontier models reading and writing network weights directly, with no
   training. Fable 5.2 hand-built an image classifier the way 1990s researchers did, and GPT-6 Astra

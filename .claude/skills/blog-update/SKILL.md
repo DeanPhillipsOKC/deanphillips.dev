@@ -30,7 +30,7 @@ sitemap, and series nav leave it out), freshness edits to published posts, `.blo
   `gh api repos/DeanPhillipsOKC/<repo>/...` with explicit `per_page`/`page`. Don't use `gh pr create`,
   `gh issue list`, or `gh search`.
 - `main` changes only through pull requests. Work on branches named `claude/blog-<what>-<date>`.
-- Open a PR with `gh api repos/DeanPhillipsOKC/deanphillips.dev/pulls -f title=... -f head=<branch> -f base=main -f body=@<file>`.
+- Open a PR with `gh api repos/DeanPhillipsOKC/deanphillips.dev/pulls -f title=... -f head=<branch> -f base=main -F body=@<file>`.
   Self-merge an allowed PR with `gh api -X PUT repos/DeanPhillipsOKC/deanphillips.dev/pulls/<N>/merge -f merge_method=squash`.
 - `npm ci` once, then `npm run build` must pass before any push.
 
