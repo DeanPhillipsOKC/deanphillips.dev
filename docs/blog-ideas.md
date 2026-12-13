@@ -21,6 +21,8 @@ has results).
   Checked 2026-12-06: the only merges since were six Dependabot PRs (#20 to #25, Dec 1 to 4). The
   builder bot merged #21, the owner's account merged #20, #24, and #25, and #22 and #23 closed
   unmerged. That's not a clean week on the new path, so keep waiting.
+  Checked 2026-12-13: nothing merged in repbunny-code since Dec 4 (`main` still at `8797b72`), and
+  PRs #18, #19, #26, and #27 are open. Keep waiting.
 - **Claude writes a neural network's weights by hand** (experiment, not started; from TLDR AI,
   2026-11-18): two articles show frontier models reading and writing network weights directly, with no
   training. Fable 5.2 hand-built an image classifier the way 1990s researchers did, and GPT-6 Astra
