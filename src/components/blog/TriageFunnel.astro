@@ -1,0 +1,55 @@
+---
+// The ai-workday triage diagram as a still strip read top to bottom: each stage is a card colored by who
+// acts (the same roles and colors as Flow), and each stage can drop items off to the side ("skip",
+// "close quietly") with a short reason. Replaces the reference pack's Mermaid flowchart. Static, no JavaScript.
+type Who = 'me' | 'ai' | 'auto';
+interface Stage { who: Who; title: string; text: string; drop?: string; out?: string[] }
+interface Props { stages: Stage[]; caption?: string }
+const { stages, caption } = Astro.props;
+const WHO_LABEL: Record<Who, string> = { me: 'Me', ai: 'AI', auto: 'Auto' };
+---
+<figure class="tf panel">
+  <ol class="tf-stages">
+    {stages.map((s, i) => (
+      <li class={s.who}>
+        <div class="tf-card">
+          <div class="tf-top"><span class="tf-n">{String(i + 1).padStart(2, '0')}</span><em>{WHO_LABEL[s.who]}</em></div>
+          <b>{s.title}</b>
+          <span>{s.text}</span>
+          {s.out && <ul class="tf-out">{s.out.map((o) => <li>{o}</li>)}</ul>}
+        </div>
+        {s.drop && <p class="tf-drop"><span aria-hidden="true">↳</span> {s.drop}</p>}
+      </li>
+    ))}
+  </ol>
+  <div class="tf-legend"><span><i class="me"></i>Me</span><span><i class="ai"></i>AI agent</span><span><i class="auto"></i>Plain code, no AI</span></div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .tf-stages { list-style: none; margin: 0; padding: 0; display: grid; gap: 30px; }
+  .tf-stages > li { margin: 0; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px; align-items: center; position: relative; }
+  .tf-stages > li.ai { --c: var(--violet); }
+  .tf-stages > li.me { --c: var(--pink); }
+  .tf-stages > li.auto { --c: var(--teal); }
+  .tf-card { position: relative; padding: 14px 16px; border-radius: 16px; background: color-mix(in srgb, var(--c) 13%, var(--bg-2)); border: 2px solid color-mix(in srgb, var(--c) 75%, var(--line)); box-shadow: 0 6px 22px -8px color-mix(in srgb, var(--c) 45%, transparent); }
+  .tf-stages > li:not(:last-child) .tf-card::after { content: "↓"; position: absolute; left: 50%; bottom: -27px; margin-left: -5px; color: var(--muted); }
+  .tf-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .tf-n { font: 600 0.72rem/1 Inter, sans-serif; letter-spacing: .12em; color: var(--muted); }
+  .tf-top em { font: 600 0.66rem/1 Inter, sans-serif; font-style: normal; letter-spacing: .06em; text-transform: uppercase; padding: 4px 8px; border-radius: 999px; color: var(--c); background: color-mix(in srgb, var(--c) 18%, transparent); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); }
+  .tf-card b { display: block; font: 600 1.05rem/1.25 "Space Grotesk", sans-serif; color: var(--text); margin-bottom: 4px; }
+  .tf-card > span { display: block; font-size: 0.88rem; line-height: 1.45; color: var(--muted); }
+  .tf-out { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 10px 0 0; }
+  .tf-out li { margin: 0; font: 600 0.78rem/1 Inter, sans-serif; padding: 6px 9px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); color: var(--text); }
+  .tf-drop { margin: 0; font-size: 0.88rem; color: var(--muted); border: 1px dashed var(--line); border-radius: 12px; padding: 10px 12px; }
+  .tf-drop span { color: var(--muted); margin-right: 4px; }
+  .tf-legend { display: flex; flex-wrap: wrap; gap: 18px; margin: 22px 0 0; font-size: 0.85rem; color: var(--muted); }
+  .tf-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 4px; margin-right: 7px; vertical-align: -1px; border: 2px solid var(--c); background: color-mix(in srgb, var(--c) 30%, transparent); }
+  .tf-legend .ai { --c: var(--violet); }
+  .tf-legend .me { --c: var(--pink); }
+  .tf-legend .auto { --c: var(--teal); }
+  @media (max-width: 640px) {
+    .tf-stages > li { grid-template-columns: 1fr; gap: 8px; }
+    .tf-stages > li:not(:last-child) .tf-card::after { display: none; }
+  }
+</style>

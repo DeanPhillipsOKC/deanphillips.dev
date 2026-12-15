@@ -1,0 +1,37 @@
+---
+// The ai-workday overview's map of the whole system: bands read top to bottom,
+// each a kind of piece with its items, color-coded by who acts there (the same three roles and colors as
+// Flow, plus "files" for the plain files everything reads and writes). Each band also says its role in
+// words, so color is never the only cue. Static, no JavaScript.
+type Kind = 'in' | 'ai' | 'auto' | 'files' | 'me';
+interface Column { kind: Kind; title: string; note: string; items: string[] }
+interface Props { columns: Column[]; caption?: string }
+const { columns, caption } = Astro.props;
+---
+<figure class="wm panel bleed">
+  <ol class="wm-cols">
+    {columns.map((c) => (
+      <li class={c.kind}>
+        <div><b>{c.title}</b><em>{c.note}</em></div>
+        <ul>{c.items.map((i) => <li set:html={i} />)}</ul>
+      </li>
+    ))}
+  </ol>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .wm-cols { list-style: none; margin: 0; padding: 0; display: grid; gap: 26px; }
+  .wm-cols > li { position: relative; margin: 0; display: grid; grid-template-columns: 150px 1fr; gap: 14px; align-items: center; padding: 14px 16px; border-radius: 16px; background: color-mix(in srgb, var(--c) 12%, var(--bg-2)); border: 2px solid color-mix(in srgb, var(--c) 70%, var(--line)); }
+  .wm-cols > li.in { --c: var(--muted); border-style: dashed; }
+  .wm-cols > li.ai { --c: var(--violet); }
+  .wm-cols > li.auto { --c: var(--teal); }
+  .wm-cols > li.files { --c: var(--warn); }
+  .wm-cols > li.me { --c: var(--pink); }
+  .wm-cols b { display: block; font: 600 1.05rem/1.2 "Space Grotesk", sans-serif; color: var(--text); }
+  .wm-cols em { display: inline-block; white-space: nowrap; font: 600 0.66rem/1 Inter, sans-serif; font-style: normal; letter-spacing: .06em; text-transform: uppercase; margin-top: 6px; padding: 4px 8px; border-radius: 999px; color: var(--c); background: color-mix(in srgb, var(--c) 16%, transparent); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); }
+  .wm-cols ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .wm-cols ul li { margin: 0; font-size: 0.88rem; line-height: 1.2; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px; }
+  .wm-cols > li:not(:last-child)::after { content: "↓"; position: absolute; left: 50%; bottom: -25px; margin-left: -5px; font-size: 1rem; color: var(--muted); }
+  @media (max-width: 560px) { .wm-cols > li { grid-template-columns: 1fr; gap: 10px; } }
+</style>

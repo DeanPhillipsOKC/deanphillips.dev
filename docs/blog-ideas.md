@@ -101,6 +101,13 @@ inference post). Owner's ideas, 2026-11-24. Suggested order:
 
 ## Drafted
 
+- **My AI workday** (owner's idea, 2026-12-15): `ai-workday` series, part 0 plus `ai-workday-triage`
+  and `ai-workday-code`, drafted 2026-12-15 from the owner's reference pack and plugin addendum (sent
+  from his work email, not in the repo). About the Claude Code skills that run his day job's workload,
+  built around ADHD. Keep the employer, its industry, coworkers, vendors, and internal systems out.
+  All sample tasks and names are invented. No time-saved figure exists, so never claim one. Figures
+  are as of 2026-12-15 (25 skills, 1,107 skills-repo commits and 302 triage items since 2026-10-26).
+  New components: StatusRow, WorkdayMap, TriageFunnel, TaskAnatomy, ProblemFix, FactLines.
 - **AI, plainly: inference** (owner's idea, 2026-11-23): `ai-plainly`, part 0 of a new `ai-plainly`
   series explaining AI to non-developers with the Feynman technique. Drafted 2026-11-23 and
   published the same day (after an adversarial beginner review, PR #73). Opens with the owner's own first explanation (search the training data as vectors) as the gap

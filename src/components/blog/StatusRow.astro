@@ -1,0 +1,87 @@
+---
+// The ai-workday series' status row plugin, drawn as a still picture: the row above Claude Code's message box
+// (a context bar on the left, the open-task count as a button on the right), labels pointing at each half,
+// the bar's color steps, and the pane that opens when the count is clicked. Static HTML, no JavaScript, so
+// it reads the same everywhere. The tasks are made up; the layout is the real plugin's.
+interface Task { id: string; title: string; due?: string; status: string }
+interface Group { name: string; tasks: Task[] }
+interface Props { used: number; groups: Group[]; caption?: string }
+const { used, groups, caption } = Astro.props;
+const total = groups.reduce((a, g) => a + g.tasks.length, 0);
+// The plugin's thresholds: green, then yellow at 30%, orange at 40%, red at 50%.
+const steps = [
+  { at: 0, name: 'green', c: 'var(--ok)' },
+  { at: 30, name: 'yellow', c: 'var(--warn)' },
+  { at: 40, name: 'orange', c: '#f08a4b' },
+  { at: 50, name: 'red', c: 'var(--pink)' },
+];
+const now = [...steps].reverse().find((s) => used >= s.at)!;
+---
+<figure class="sr panel bleed">
+  <div class="sr-win">
+    <div class="sr-chat" aria-hidden="true"><span></span><span></span><span class="short"></span></div>
+    <div class="sr-row">
+      <div class="sr-ctx">
+        <span class="sr-bar"><i style={`width:${used}%;background:${now.c}`}></i></span>
+        <span class="sr-pct">{used}% context</span>
+      </div>
+      <span class="sr-count">{total} open tasks</span>
+    </div>
+    <div class="sr-box">Message Claude…</div>
+  </div>
+  <div class="sr-labels">
+    <p><b>Left:</b> how full the AI's memory is. When it turns orange, it's time to wrap up and start fresh.</p>
+    <p><b>Right:</b> my open tasks, as a number. Click it for the list.</p>
+  </div>
+  <ol class="sr-steps" aria-label="Bar colors">
+    {steps.map((s) => <li style={`--c:${s.c}`}><i></i>{s.at === 0 ? 'under 30%' : `${s.at}%+`} <span>{s.name}</span></li>)}
+  </ol>
+  <div class="sr-pane">
+    <p class="sr-pane-head">After the click <span>(made-up tasks)</span></p>
+    {groups.map((g) => (
+      <section>
+        <h4>{g.name} <span>({g.tasks.length})</span></h4>
+        <ul>
+          {g.tasks.map((t) => <li><b>{t.id}</b> {t.title}<small>{t.due ? `Due ${t.due}` : 'No date'} · {t.status}</small></li>)}
+        </ul>
+      </section>
+    ))}
+    <p class="sr-pane-foot">Sorted by deadline inside each group. No AI here: plain code reading the same task file the AI keeps.</p>
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .sr-win { border: 1px solid var(--line); border-radius: 16px; background: var(--bg); padding: 16px; }
+  .sr-chat { display: grid; gap: 8px; margin-bottom: 16px; opacity: .5; }
+  .sr-chat span { height: 10px; border-radius: 6px; background: var(--line); }
+  .sr-chat .short { width: 55%; }
+  .sr-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 8px 4px; }
+  .sr-ctx { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+  .sr-bar { flex: 1; max-width: 260px; height: 12px; border-radius: 999px; background: var(--bg-2); border: 1px solid var(--line); overflow: hidden; }
+  .sr-bar i { display: block; height: 100%; border-radius: 999px; }
+  .sr-pct { font: 600 0.85rem/1 Inter, sans-serif; color: var(--text); white-space: nowrap; }
+  .sr-count { font: 600 0.85rem/1 Inter, sans-serif; color: var(--violet); padding: 8px 12px; border-radius: 999px; border: 2px solid color-mix(in srgb, var(--violet) 70%, var(--line)); background: color-mix(in srgb, var(--violet) 14%, transparent); white-space: nowrap; }
+  .sr-box { margin-top: 8px; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; color: var(--muted); font-size: 0.9rem; }
+  .sr-labels { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0 0; }
+  .sr-labels p { margin: 0; font-size: 0.95rem; }
+  .sr-labels p:last-child { text-align: right; }
+  .sr-steps { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 0; margin: 14px 0 0; font-size: 0.85rem; color: var(--muted); }
+  .sr-steps li { margin: 0; }
+  .sr-steps i { display: inline-block; width: 22px; height: 10px; border-radius: 999px; background: var(--c); margin-right: 7px; vertical-align: 0; }
+  .sr-steps span { color: var(--text); }
+  .sr-pane { margin-top: 20px; border: 2px solid color-mix(in srgb, var(--violet) 60%, var(--line)); border-radius: 16px; background: var(--bg-2); padding: 16px 18px; }
+  .sr-pane-head { margin: 0 0 10px; font: 600 0.75rem/1 Inter, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--violet); }
+  .sr-pane-head span { color: var(--muted); text-transform: none; letter-spacing: 0; font-weight: 400; }
+  .sr-pane h4 { margin: 14px 0 6px; font: 600 1rem/1.2 "Space Grotesk", sans-serif; color: var(--text); }
+  .sr-pane h4 span { color: var(--muted); font-weight: 400; }
+  .sr-pane ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .sr-pane li { margin: 0; font-size: 0.95rem; }
+  .sr-pane li b { font-family: "Space Grotesk", sans-serif; margin-right: 6px; }
+  .sr-pane li small { display: block; color: var(--muted); font-size: 0.82rem; }
+  .sr-pane-foot { margin: 14px 0 0; font-size: 0.85rem; color: var(--muted); }
+  @media (max-width: 560px) {
+    .sr-labels { grid-template-columns: 1fr; }
+    .sr-labels p:last-child { text-align: left; }
+  }
+</style>
