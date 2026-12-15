@@ -1,0 +1,43 @@
+---
+// Pairs of "what goes wrong" and "what the system does about it", one row each, with an arrow between.
+// Each side has its own small heading on phones, so the pairing doesn't rely on position or color alone.
+// Static, no JavaScript.
+interface Pair { problem: string; fix: string }
+interface Props { problemTitle: string; fixTitle: string; pairs: Pair[]; caption?: string }
+const { problemTitle, fixTitle, pairs, caption } = Astro.props;
+---
+<figure class="pf panel">
+  <div class="pf-heads" aria-hidden="true"><span class="p">{problemTitle}</span><span></span><span class="f">{fixTitle}</span></div>
+  <ul class="pf-rows">
+    {pairs.map((p) => (
+      <li>
+        <p class="p"><small>{problemTitle}</small>{p.problem}</p>
+        <span class="pf-arrow" aria-hidden="true">→</span>
+        <p class="f"><small>{fixTitle}</small>{p.fix}</p>
+      </li>
+    ))}
+  </ul>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .pf-heads, .pf-rows li { display: grid; grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1.25fr); gap: 10px; align-items: stretch; }
+  .pf-heads { margin-bottom: 10px; font: 600 0.72rem/1 Inter, sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+  .pf-heads .p { color: var(--pink); }
+  .pf-heads .f { color: var(--teal); }
+  .pf-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .pf-rows li { margin: 0; }
+  .pf-rows p { margin: 0; padding: 10px 12px; border-radius: 12px; font-size: 0.93rem; line-height: 1.4; }
+  .pf-rows p.p { background: color-mix(in srgb, var(--pink) 10%, var(--bg-2)); border: 1px solid color-mix(in srgb, var(--pink) 45%, var(--line)); color: var(--text); }
+  .pf-rows p.f { background: color-mix(in srgb, var(--teal) 10%, var(--bg-2)); border: 2px solid color-mix(in srgb, var(--teal) 60%, var(--line)); color: var(--text); }
+  .pf-rows small { display: none; }
+  .pf-arrow { align-self: center; text-align: center; color: var(--muted); font-size: 1.1rem; }
+  @media (max-width: 560px) {
+    .pf-heads { display: none; }
+    .pf-rows li { grid-template-columns: 1fr; gap: 4px; }
+    .pf-arrow { display: none; }
+    .pf-rows small { display: block; font: 600 0.66rem/1.4 Inter, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+    .pf-rows p.p small { color: var(--pink); }
+    .pf-rows p.f small { color: var(--teal); }
+  }
+</style>

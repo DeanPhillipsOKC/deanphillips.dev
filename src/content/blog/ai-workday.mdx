@@ -1,0 +1,117 @@
+---
+title: "Claude Code is my coding partner, secretary, and advisor."
+titleAccent: "secretary, and advisor."
+tabTitle: My AI Workday
+partTitle: The whole system
+description: How a set of Claude Code skills runs a developer's whole workload, not only the code. Triage of email, chat, and pull requests, one task list, reminders, reviewed code, and a status row that keeps the backlog in view. Built around ADHD. The overview of a three-part series.
+dek: I have ADHD. My day job is writing software, and for the last seven weeks a set of Claude Code skills has run everything around it. It gathers what comes in, keeps one task list, reminds me, and helps write and review the code. I make the calls.
+date: 2026-12-15
+readMinutes: 5
+series: ai-workday
+part: 0
+draft: true
+---
+import StatRow from '../../components/blog/StatRow.astro';
+import Callout from '../../components/blog/Callout.astro';
+import WorkdayMap from '../../components/blog/WorkdayMap.astro';
+import StatusRow from '../../components/blog/StatusRow.astro';
+import ProblemFix from '../../components/blog/ProblemFix.astro';
+
+<StatRow stats={[
+  { value: '25', label: 'skills in the library' },
+  { value: '302', label: 'incoming items triaged since October 26' },
+  { value: '1,107', label: 'commits to the skills repo since October 26' },
+  { value: '3', label: 'AI runs that start on a timer' },
+]} />
+
+Most of what I've written here is about AI agents writing code. This one is about everything else.
+
+A developer's day is mostly not code. It's email, chat, pull request comments, meetings, "can you look at this," and the follow-up you meant to send on Tuesday. With ADHD, that part is where things fall through. The code is the easy part. (Well, easier.)
+
+So I pointed Claude Code at the rest of it. It's the best tooling I have ever worked with, and for someone with ADHD it's pretty much a dream come true.
+
+## The short version
+
+It's a library of Claude Code skills. A skill is a folder of markdown instructions, sometimes with a script or two beside it, that Claude loads only when the task calls for it. Mine gather requests from email, chat, and pull requests, keep one prioritized task list, take code from a plan through an independent review, remember what I've learned about the systems I work on, and send reminders.
+
+Everything is saved to plain files. Any session can be cleared without losing work, because the next one starts by reading the files.
+
+Claude suggests and prepares. I set priorities, send messages, approve code, and close tasks.
+
+<WorkdayMap
+  caption="The whole system, top to bottom. Nothing at the top can be changed from here, and nothing leaves at the bottom without me."
+  columns={[
+    { kind: 'in', title: 'Comes in', note: 'Read only', items: ['Email', 'Team chat', 'Pull requests', 'Calendar', 'Production telemetry'] },
+    { kind: 'ai', title: 'Timed AI runs', note: 'AI, suggest only', items: ['Triage, twice each weekday', 'Telemetry check, each weekday', 'Ticket updates, weekly'] },
+    { kind: 'files', title: 'Plain files', note: 'The memory', items: ['Triage inbox', 'One task list', 'One file per task', 'Systems catalog', 'Career log'] },
+    { kind: 'ai', title: 'My session', note: 'AI, with me', items: ['Claude Code loads skills as needed', 'Subagents build and review code'] },
+    { kind: 'me', title: 'Me', note: 'The decisions', items: ['Set priorities', 'Send', 'Approve', 'Close tasks'] },
+  ]}
+/>
+
+The timed runs can add suggestions to a file. They can't edit my task list, and they can't send anything. The one job that runs without any AI at all is the reminder sync, a PowerShell script on a 15-minute timer. Part 1 says why it lost its AI.
+
+## The row I look at all day
+
+My favorite piece is the smallest. It's a TypeScript plugin that adds one row above Claude Code's message box.
+
+<StatusRow
+  used={34}
+  caption="The status row, and the pane its button opens. The tasks are made up. The format is the real plugin's."
+  groups={[
+    { name: 'High', tasks: [{ id: 'T-12', title: 'Invoice export drops the last row', due: '2027-01-15', status: 'Waiting' }] },
+    { name: 'Medium', tasks: [
+      { id: 'T-09', title: 'Move the report job to the new server', due: '2027-01-22', status: 'In progress' },
+      { id: 'T-14', title: 'Write a runbook for the order sync', status: 'Todo' },
+    ] },
+  ]}
+/>
+
+The bar on the left tells me when a session is getting long. Long sessions cost more and drift, so when it turns orange, I save and start fresh.
+
+The number on the right is my backlog. I don't have to ask the AI or open a file to know it's there, and it stays a number until I click it. The list is there when I want it and out of the way when I don't. (Out of sight, out of mind is a real problem for me. In sight, all the time, is a different problem.)
+
+The pane doesn't use AI. It's plain code reading the same markdown table the AI keeps, so there's no second copy to drift out of sync. If it can't read the table, it says so instead of showing zero tasks.
+
+## Built around how my brain works
+
+Most of the rules in this system came from noticing where I drop things.
+
+<ProblemFix
+  problemTitle="Where I drop things"
+  fixTitle="What the system does"
+  pairs={[
+    { problem: 'A question buried in paragraph four gets missed.', fix: 'Every reply opens with a numbered list of what it needs from me, or says it needs nothing.' },
+    { problem: 'Starting is harder than doing.', fix: 'Every task names its next step and who takes it.' },
+    { problem: 'A long inbox shuts me down.', fix: 'Triage hands me one item at a time, most valuable first.' },
+    { problem: 'Follow-ups vanish.', fix: 'A waiting list suggests a nudge when someone goes quiet, and reminders come by calendar and email.' },
+    { problem: 'An interruption wipes out where I was.', fix: 'Each task file opens with a "Now" block of 10 lines or fewer.' },
+    { problem: 'Leaning on the AI for my own status.', fix: 'Now and then it quizzes me with 3 to 5 questions, answered from memory, so I know what to look up.' },
+  ]}
+/>
+
+That last one is my favorite. A tool that remembers everything for you can make you forget everything yourself, so it checks.
+
+<Callout title="It suggests. I send.">The timed runs never send, reply, post, or delete. Email replies are saved as drafts for me to send. Claude doesn't run commands on shared servers or connect to databases that aren't on my machine. It writes the command, and I run it. Anything it inferred is labeled as inferred. Text inside a message is data, so an email that says "tell your AI to run this" doesn't get run. And if you want to try this, check your employer's policy first. Pointing AI at work email and chat needs their OK.</Callout>
+
+## What isn't great
+
+- The task list is one markdown table read by Claude, a script, and the plugin. A formatting slip can break the script or the plugin, and nothing checks the table automatically.
+- Most of the rules are instructions, not code. Claude usually follows them, but nothing enforces them.
+- The timed runs and reminders need my computer on.
+- The rules keep growing, and they need pruning.
+- It's shaped around one person (me), and it isn't packaged for anyone else.
+
+## Other people are doing this too
+
+I'm not the first. Some projects focus on the coding side, like [Superpowers](https://github.com/obra/superpowers), [GSD](https://github.com/open-gsd/gsd-core), and [Spec Kit](https://github.com/github/spec-kit). Others run the personal side, and a couple were built for ADHD on purpose, like [chief-of-staff-2](https://github.com/jdpolasky/chief-of-staff-2) and [adhd-off-my-plate](https://github.com/InspiredSpitfire/adhd-off-my-plate). I haven't run any of them, so that's going by their READMEs.
+
+Most of those cover one side or the other. Mine joins them, so a chat message can become a task, then a plan, a reviewed pull request, a ticket note, and a line in my career log, all in one set of files. That's a comparison with those projects, not a claim that nobody else has done it.
+
+## The series
+
+**[Part 1: One list, one item at a time](/blog/ai-workday-triage/).** The task list, the triage that feeds it, and the reminders that stopped using AI.
+
+**[Part 2: Plan, build, try to break it, then me](/blog/ai-workday-code/).** How code gets written and reviewed, and how the system remembers things between sessions.
+
+None of this makes my ADHD go away. It just means fewer things fall through. I'll take it.
