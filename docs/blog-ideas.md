@@ -23,6 +23,8 @@ has results).
   unmerged. That's not a clean week on the new path, so keep waiting.
   Checked 2026-12-13: nothing merged in repbunny-code since Dec 4 (`main` still at `8797b72`), and
   PRs #18, #19, #26, and #27 are open. Keep waiting.
+  Checked 2026-12-20: still nothing merged since Dec 4 (`main` at `8797b72`). PRs #19, #26, #27, and
+  #28 are open. Keep waiting.
 - **Claude writes a neural network's weights by hand** (experiment, not started; from TLDR AI,
   2026-11-18): two articles show frontier models reading and writing network weights directly, with no
   training. Fable 5.2 hand-built an image classifier the way 1990s researchers did, and GPT-6 Astra
