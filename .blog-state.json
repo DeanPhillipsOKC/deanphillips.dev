@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-20T14:15:00Z",
+  "lastRun": "2026-12-27T14:15:00Z",
   "lastRepCommit": "8797b72be742ef2f0a03c119de02ebabb15b294c",
   "suggestedShares": [
     "ai-delivery-team-asking",
@@ -12,7 +12,8 @@
     "ai-plainly-agents",
     "ai-plainly-tools",
     "ai-plainly",
-    "gesso-hands-off"
+    "gesso-hands-off",
+    "gesso-agent-loop"
   ],
   "lastBacklogRepCommit": "47d709cfea5fdaf7633ff3fc5fe9faa92e0fed85"
 }
